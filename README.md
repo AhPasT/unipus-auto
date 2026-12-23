@@ -2,6 +2,8 @@
 
 用 Chrome DevTools Protocol 驱动一个已登录的浏览器，把 U校园（Unipus / U校园 5.0 AI 版）课程里每个 required 学习单元（叶子）按 **1× 真实播放** 补到目标秒数（默认 1220 秒）。
 
+平时大家管这个叫刷课、刷时长、刷网课、挂机——本质都是把「播放」这件事交给脚本按真实速度走完。
+
 单文件、零第三方依赖，Windows PowerShell 5.1+ 或 PowerShell 7 直接跑。
 
 ## 快速上手
