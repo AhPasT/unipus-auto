@@ -31,6 +31,7 @@
 - [快速上手](#快速上手)
 - [它做什么](#它做什么)
 - [为什么必须走 AI 版实例](#为什么必须走-ai-版实例)
+- [图形界面（不需要命令行）](#图形界面不需要命令行)
 - [用法](#用法)
 - [前置条件](#前置条件)
 - [日志与账本](#日志与账本)
@@ -52,6 +53,24 @@
 |---|---|
 | `courseResourceId` | 课程 ID，URL 查询参数 |
 | `pkg` | 实例 ID，URL hash 里的 `course-v2:<pkg>` |
+
+## 图形界面（不需要命令行）
+
+不想开 PowerShell 就用这个：从 [Releases](../../releases) 下载 `UnipusAuto.exe`，双击运行。
+
+- 单文件自包含，63 MB，**不用另装 .NET**，Windows 10/11 x64 直接跑
+- 左侧选课程、填目标秒数/端口/最长运行时间；右侧是滚动日志；底部五个按钮：自检 / 查缺口 / 开始补时长 / 停止 / 保存日志
+- 右上角常驻状态灯：`端口 9222 已连接 · 页面 2 个`（红字就是没连上）
+- 一键「启动 Chrome（防节流参数）」—— 自动带齐第二节那九条参数，省得手打
+- 内置脚本启动时自动释放到 `%LOCALAPPDATA%\unipus-auto\unipus-auto.ps1`，想用改过的版本点「选择运行脚本…」换
+
+界面本质上是个壳：它调用的还是同一个 `unipus-auto.ps1`，所以命令行能做的它都能做，日志和命令行输出一字不差。源码在 [`gui/`](gui/)，自己编译：
+
+```bash
+cd gui
+dotnet publish -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish
+```
 
 ## 用法
 
